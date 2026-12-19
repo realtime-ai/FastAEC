@@ -1,0 +1,13 @@
+FastAEC
+Copyright 2026 The FastAEC Authors
+
+The model parameters in this repository (fastaec/models/*.onnx and
+tools/weights/fastaec_16k_params.npy) are derived from the acoustic echo
+cancellation model "iic/speech_jaec_aec_16k" released by Alibaba Tongyi Lab on
+ModelScope under the Apache License 2.0.
+
+Changes made: the parameters were converted from the original binary format to
+NumPy / ONNX, and the inference graph was re-implemented in PyTorch and
+exported to ONNX. The optional post-processing stage (tail canceller and
+residual echo suppressor), the Python package, CLI, tools, tests and
+documentation are new work.

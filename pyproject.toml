@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastaec"
+version = "0.1.0"
+description = "Lightweight real-time 16 kHz acoustic echo cancellation (AEC) in ONNX"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.8"
+dependencies = ["numpy", "onnxruntime>=1.16"]
+keywords = ["aec", "acoustic echo cancellation", "speech enhancement", "onnx", "rtc", "voip"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+export = ["torch", "onnx", "onnxscript"]
+
+[project.scripts]
+fastaec = "fastaec.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/realtime-ai/FastAEC"
+
+[tool.setuptools]
+packages = ["fastaec"]
+
+[tool.setuptools.package-data]
+fastaec = ["models/*.onnx"]
